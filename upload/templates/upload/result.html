@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'upload/css/result.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <a href="javascript:history.back()" class="btn btn-secondary">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Back
+            </a>
+            <a href="/" class="btn btn-secondary">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                Home
+            </a>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Analysis Result</h1>
+            <p>Below is the fake news detection result</p>
+        </header>
+
+        <!-- Status Summary - 2 cards side by side -->
+        <div class="results-grid">
+            <!-- Text Status -->
+            <div class="card status-card">
+                <span class="label">Text</span>
+                <!-- Django: {% if text_is_fake %} badge-danger {% else %} badge-success {% endif %} -->
+                <span class="badge badge-danger" id="textStatus">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    Fake Detected
+                </span>
+            </div>
+
+            <!-- Image Status -->
+            <div class="card status-card">
+                <span class="label">Image</span>
+                <span class="badge badge-success" id="imageStatus">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Authentic
+                </span>
+            </div>
+        </div>
+
+        <!-- Image Display Section -->
+        <section class="card content-section">
+            <h2 class="section-title">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                Uploaded Image
+            </h2>
+            <div class="image-display">
+                <!-- Django: {{ image_url }} -->
+                <img src="" alt="Uploaded image" id="resultImage">
+                <!-- If no image: <p class="no-image">No image uploaded</p> -->
+            </div>
+        </section>
+
+        <!-- Text Display Section -->
+        <section class="card content-section">
+            <h2 class="section-title">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Analyzed Text
+            </h2>
+            <div class="text-display" id="analyzedText">
+                <!-- Django: Fake words wrapped in <span class="fake-word"> -->
+                <!-- Example: This is a <span class="fake-word">misleading</span> text... -->
+                This is sample text with <span class="fake-word">false information</span> detected. 
+                The system has identified <span class="fake-word">misleading words</span> and highlighted them.
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="/" class="btn btn-primary">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                </svg>
+                Check Another
+            </a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'upload/css/upload.css' %}">
+{% endblock %}
+
+
+{% block content %}
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Fake News Detection</h1>
+            <p>Upload image and enter text to detect fake news</p>
+        </header>
+
+        <!-- Upload Form -->
+        <form id="detectionForm" class="card upload-form" action="{% url 'upload' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Image Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="upload-text">Drag & drop or click to upload image</p>
+                <p class="upload-hint">Only 1 image allowed (PNG, JPG, JPEG)</p>
+                <input type="file" id="imageInput" name="image" accept="image/png,image/jpeg,image/jpg" hidden>
+                
+                <!-- Image Preview -->
+                <div class="image-preview" id="imagePreview">
+                    <img id="previewImg" src="" alt="Preview">
+                    <div class="file-info">
+                        <span class="file-name" id="fileName"></span>
+                        <button type="button" class="remove-file" id="removeFile">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Input Area -->
+            <div class="text-input-wrapper">
+                <label for="textInput">Enter text to verify</label>
+                <textarea 
+                    id="textInput" 
+                    name="text" 
+                    class="text-input" 
+                    placeholder="Enter or paste news text here..."
+                    maxlength="1000"
+                ></textarea>
+                <span class="char-counter" id="charCounter">0 / 1000</span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-area">
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    Analyze
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

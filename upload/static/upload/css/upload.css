@@ -1,0 +1,160 @@
+/* ============================================
+   INDEX PAGE STYLES - Trang upload
+   ============================================ */
+
+/* Form container */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Upload area */
+.upload-area {
+    border: 2px dashed #d0d0d0;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #fafafa;
+}
+
+.upload-area:hover {
+    border-color: #999;
+    background-color: #f5f5f5;
+}
+
+.upload-area.dragover {
+    border-color: #1a1a1a;
+    background-color: #f0f0f0;
+}
+
+.upload-area.has-file {
+    border-style: solid;
+    border-color: #1a1a1a;
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    color: #999;
+}
+
+.upload-text {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.upload-hint {
+    color: #999;
+    font-size: 0.85rem;
+}
+
+/* Image preview */
+.image-preview {
+    display: none;
+    margin-top: 16px;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.image-preview.show {
+    display: block;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.file-name {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.remove-file {
+    background: none;
+    border: none;
+    color: #c62828;
+    cursor: pointer;
+    font-size: 0.85rem;
+    text-decoration: underline;
+}
+
+/* Text input area */
+.text-input-wrapper {
+    position: relative;
+}
+
+.text-input-wrapper label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.text-input {
+    width: 100%;
+    min-height: 120px;
+    max-height: 300px;
+    padding: 16px;
+    padding-bottom: 36px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s ease;
+    line-height: 1.5;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: #1a1a1a;
+}
+
+.text-input::placeholder {
+    color: #999;
+}
+
+/* Character counter */
+.char-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 0.8rem;
+    color: #999;
+    background: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.char-counter.warning {
+    color: #f57c00;
+}
+
+.char-counter.limit {
+    color: #c62828;
+}
+
+/* Submit button area */
+.submit-area {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.submit-area .btn {
+    min-width: 200px;
+}
