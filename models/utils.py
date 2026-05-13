@@ -74,7 +74,7 @@ def get_pred_str(tokenizer, text_input, text, pred_tok):
     words = []
     for word_pred, word in zip(pred.split(), text.split()):
         if word_pred.isupper():
-            words.append('<' + word + '>')
+            words.append('<span class="fake-word">' + word + '</span>')
         else:
             words.append(word)
             

@@ -90,8 +90,7 @@
             <div class="text-display" id="analyzedText">
                 <!-- Django: Fake words wrapped in <span class="fake-word"> -->
                 <!-- Example: This is a <span class="fake-word">misleading</span> text... -->
-                This is sample text with <span class="fake-word">false information</span> detected. 
-                The system has identified <span class="fake-word">misleading words</span> and highlighted them.
+                {{ results.pred_str }}
             </div>
         </section>
 
