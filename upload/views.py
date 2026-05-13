@@ -11,9 +11,8 @@ def upload(request):
         if check_valid_data(image, text):
             
             results = inference(image, text)
-            print(results['pred_str'])
             
-            return redirect('results')
+            return render(request, 'upload/result.html', {'results': results})
         
     return render(request, "upload/upload.html")
 

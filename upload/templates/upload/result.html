@@ -36,22 +36,30 @@
             <div class="card status-card">
                 <span class="label">Text</span>
                 <!-- Django: {% if text_is_fake %} badge-danger {% else %} badge-success {% endif %} -->
-                <span class="badge badge-danger" id="textStatus">
+                <span class="badge {% if results.text_label %} badge-danger {% else %} badge-success {% endif %}" id="textStatus">
                     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                     </svg>
-                    Fake Detected
+                    {% if results.text_label %}
+                        {{ results.text_label }}
+                    {% else %}
+                        Authentic
+                    {% endif %}
                 </span>
             </div>
 
             <!-- Image Status -->
             <div class="card status-card">
                 <span class="label">Image</span>
-                <span class="badge badge-success" id="imageStatus">
+                <span class="badge {% if results.img_label %} badge-danger {% else %} badge-success {% endif %}" id="imageStatus">
                     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>
-                    Authentic
+                    {% if results.img_label %}
+                        {{ results.img_label }}
+                    {% else %}
+                        Authentic
+                    {% endif %}
                 </span>
             </div>
         </div>
@@ -66,7 +74,7 @@
             </h2>
             <div class="image-display">
                 <!-- Django: {{ image_url }} -->
-                <img src="" alt="Uploaded image" id="resultImage">
+                <img src="data:image/png;base64,{{ results.bbox_img }}" alt="Uploaded image" id="resultImage">
                 <!-- If no image: <p class="no-image">No image uploaded</p> -->
             </div>
         </section>

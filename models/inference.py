@@ -79,11 +79,12 @@ def inference(image, text):
     pred_label = utils.get_pred_label(logits_real_fake)
     multi_label = utils.get_muti_label(torch.sigmoid(logits_multicls) > 0.5)
     bbox_img = utils.get_box_image(image, denormalize, output_coord, W, H)
-    pred_str = utils.get_pred_str(tokenizer, text_input, text)
+    pred_str = utils.get_pred_str(tokenizer, text_input, text, logits_tok.argmax(dim=-1))
     
     return {
-        "pred_label": pred_label,
-        "multi_label": multi_label,
-        "bbox_img": bbox_img,
-        "pred_str": pred_str
+        "pred_label": pred_label, # real or fake
+        "img_label": ' '.join([x for x in multi_label.split('&') if 'face' in x]),
+        'text_label': ' '.join([x for x in multi_label.split('&') if 'text' in x]),
+        "bbox_img": bbox_img, # img
+        "pred_str": pred_str # string
     }

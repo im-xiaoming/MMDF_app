@@ -3,6 +3,11 @@ import numpy as np
 import cv2
 from uuid import uuid4
 import os
+import base64
+from io import BytesIO
+from PIL import Image
+
+
 
 def get_muti_label(pred_cls):
     return get_multi_label_inference(pred_cls.squeeze(0).cpu())
@@ -46,10 +51,16 @@ def get_box_image(image, denormalize, pred_bbox, W, H):
     cvt_img = cv2.cvtColor(image_resized, cv2.COLOR_RGB2BGR)
     cv2.imwrite(path, cvt_img)
     
-    return image_resized
+    buffer = BytesIO()
+    image_pil = Image.fromarray(image_resized.astype('uint8'))
+    image_pil.save(buffer, format='PNG')
+    
+    img_str = base64.b64encode(buffer.getvalue()).decode()
+    
+    return img_str
 
 
-def get_pred_str(tokenizer, text_input, text):
+def get_pred_str(tokenizer, text_input, text, pred_tok):
     tokens = tokenizer.convert_ids_to_tokens(text_input['input_ids'][0])
     pred_tok = pred_tok[0]
 
