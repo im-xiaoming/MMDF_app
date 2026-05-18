@@ -10,7 +10,7 @@ from .import utils
 
 _ARGS = {
     "config": "configs/test.yaml",
-    "checkpoint": "models/checkpoints/checkpoint_15.pth",
+    "checkpoint": "models/checkpoints/checkpoint_38.pth",
     'resume': False,
     "text_encoder": "bert-base-uncased",
     "device": "cuda",

@@ -6,6 +6,7 @@ import os
 import base64
 from io import BytesIO
 from PIL import Image
+from django.utils.safestring import mark_safe
 
 
 
@@ -77,5 +78,5 @@ def get_pred_str(tokenizer, text_input, text, pred_tok):
             words.append('<span class="fake-word">' + word + '</span>')
         else:
             words.append(word)
-            
-    return ' '.join(words)
+
+    return mark_safe(' '.join(words))
